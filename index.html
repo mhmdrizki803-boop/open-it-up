@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open It Up — what is inside the things you use?</title>
+<meta name="description" content="Take apart a pen, a padlock and a bicycle bell piece by piece. Curated facts, an exploded view, and a Pollinations guide for the questions you still have.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top shell">
+  <a class="brand" href="./">Open It Up<span>.</span></a>
+  <polli-connect budget="5" expiry="7" models="text" hide-buy-pollen></polli-connect>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">Everyday objects, opened</p>
+    <h1>What is actually<br><em>inside that thing?</em></h1>
+    <p class="lede">Pick an object. Pull it apart. Follow one part at a time to see what it does and why it is shaped that way. The facts are curated; Rivet, the Pollinations guide, can connect them to something you already know.</p>
+  </section>
+
+  <section class="workbench" aria-label="Exploded object viewer">
+    <div class="tabs" role="tablist" aria-label="Objects">
+      <button class="tab is-active" data-object="pen" role="tab" aria-selected="true">Ballpoint pen</button>
+      <button class="tab" data-object="lock" role="tab" aria-selected="false">Padlock</button>
+      <button class="tab" data-object="bell" role="tab" aria-selected="false">Bicycle bell</button>
+    </div>
+
+    <div class="board">
+      <div class="stage-wrap">
+        <div id="stage" class="stage" data-exploded="false">
+          <svg class="object-svg" data-object="pen" viewBox="0 0 620 470" role="img" aria-label="Exploded ballpoint pen">
+            <g class="part" data-part="click" tabindex="0" role="button" aria-label="Click mechanism">
+              <rect x="265" y="28" width="90" height="42" rx="12"></rect>
+              <path d="M285 47h50"></path>
+            </g>
+            <g class="part" data-part="clip" tabindex="0" role="button" aria-label="Clip">
+              <path d="M350 85h16c10 0 18 8 18 18v88h-12V103c0-4-3-7-7-7h-15z"></path>
+            </g>
+            <g class="part" data-part="barrel" tabindex="0" role="button" aria-label="Barrel">
+              <rect x="265" y="78" width="90" height="260" rx="26"></rect>
+            </g>
+            <g class="part" data-part="ink" tabindex="0" role="button" aria-label="Ink reservoir">
+              <rect x="300" y="108" width="20" height="190" rx="10"></rect>
+            </g>
+            <g class="part" data-part="spring" tabindex="0" role="button" aria-label="Spring">
+              <path d="M310 292l-18 12 36 12-36 12 36 12-36 12 18 12"></path>
+            </g>
+            <g class="part" data-part="tip" tabindex="0" role="button" aria-label="Ball and tip">
+              <path d="M294 338h32l-16 58z"></path>
+              <circle cx="310" cy="398" r="8"></circle>
+            </g>
+            <circle class="atom" cx="310" cy="398" r="3"></circle>
+          </svg>
+
+          <svg class="object-svg" data-object="lock" viewBox="0 0 620 470" role="img" aria-label="Exploded padlock" hidden>
+            <g class="part" data-part="shackle" tabindex="0" role="button" aria-label="Shackle">
+              <path d="M235 195v-48c0-54 43-97 96-97s96 43 96 97v48" fill="none" stroke-width="25" stroke-linecap="round"></path>
+            </g>
+            <g class="part" data-part="body" tabindex="0" role="button" aria-label="Lock body">
+              <rect x="205" y="190" width="252" height="190" rx="34"></rect>
+            </g>
+            <g class="part" data-part="plug" tabindex="0" role="button" aria-label="Cylinder plug">
+              <circle cx="331" cy="282" r="64"></circle>
+            </g>
+            <g class="part" data-part="pins" tabindex="0" role="button" aria-label="Pin stacks">
+              <path d="M292 236v26M310 230v32M328 236v26M346 230v32M364 236v26"></path>
+            </g>
+            <g class="part" data-part="springs" tabindex="0" role="button" aria-label="Pin springs">
+              <path d="M286 250h12M304 244h12M322 250h12M340 244h12M358 250h12"></path>
+            </g>
+            <g class="part" data-part="keyway" tabindex="0" role="button" aria-label="Keyway and latch">
+              <path d="M331 282v52"></path>
+              <circle cx="331" cy="350" r="9"></circle>
+            </g>
+          </svg>
+
+          <svg class="object-svg" data-object="bell" viewBox="0 0 620 470" role="img" aria-label="Exploded bicycle bell" hidden>
+            <g class="part" data-part="dome" tabindex="0" role="button" aria-label="Bell dome">
+              <path d="M180 278c0-86 58-156 130-156s130 70 130 156z"></path>
+              <path d="M170 278h280" stroke-width="12" stroke-linecap="round"></path>
+            </g>
+            <g class="part" data-part="striker" tabindex="0" role="button" aria-label="Striker">
+              <circle cx="310" cy="330" r="24"></circle>
+              <path d="M310 342v34"></path>
+            </g>
+            <g class="part" data-part="spring" tabindex="0" role="button" aria-label="Return spring">
+              <path d="M392 312h34v34h-34v34h34" fill="none" stroke-width="8"></path>
+            </g>
+            <g class="part" data-part="lever" tabindex="0" role="button" aria-label="Lever">
+              <path d="M406 394h110v-24H426v-58h-20z"></path>
+            </g>
+            <g class="part" data-part="clamp" tabindex="0" role="button" aria-label="Handlebar clamp">
+              <path d="M250 390c0-28 26-50 58-50s58 22 58 50v18H250z"></path>
+              <path d="M250 408h116" stroke-width="8"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="stage-controls">
+          <button id="explode" class="explode" type="button">Take it apart</button>
+          <span id="stage-status" class="stage-status">Pick a part or tap the diagram.</span>
+        </div>
+      </div>
+
+      <aside class="detail" aria-live="polite">
+        <p class="step">selected part</p>
+        <h2 id="part-name">Click mechanism</h2>
+        <p id="part-what" class="detail-copy"></p>
+        <div class="fact">
+          <span>Why it works</span>
+          <p id="part-why"></p>
+        </div>
+        <div class="ask">
+          <button id="ask" class="ask-button" type="button">Ask Rivet to connect it</button>
+          <p id="ask-status" class="ask-status">Connect with Pollinations to ask follow-up questions.</p>
+          <div id="answer" class="answer" hidden></div>
+        </div>
+        <p class="disclaimer">Curated facts. Rivet explains them; it does not invent parts.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="parts-strip">
+    <div>
+      <p class="step">parts in this object</p>
+      <h2 id="parts-title">Ballpoint pen</h2>
+    </div>
+    <div id="parts" class="parts" role="list"></div>
+  </section>
+
+  <section class="note">
+    <p class="step">why open it up?</p>
+    <h2>The everyday is a design decision.</h2>
+    <p>A spring, a pin, or a tiny ball is usually doing far more than it looks like. Open one thing and you start seeing the same ideas in everything else.</p>
+  </section>
+</main>
+
+<footer class="shell footer">
+  <span>Small objects, many decisions.</span>
+  <a href="https://pollinations.ai/?ref=open-it-up">Built with Pollinations</a>
+  <a href="https://github.com/pollinations/pollinations/issues/24040">Quest #24040</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
