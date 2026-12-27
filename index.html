@@ -17,7 +17,7 @@
   <section class="hero">
     <p class="eyebrow">Everyday objects, opened</p>
     <h1>What is actually<br><em>inside that thing?</em></h1>
-    <p class="lede">Pick an object. Pull it apart. Follow one part at a time to see what it does and why it is shaped that way. The facts are curated; Rivet, the Pollinations guide, can connect them to something you already know.</p>
+    <p class="lede">Pick an object. Pull it apart one piece at a time. Follow each part to see what it does and why it is shaped that way. The facts are curated; Rivet, the Pollinations guide, can connect them to something you already know.</p>
   </section>
 
   <section class="workbench" aria-label="Exploded object viewer">
@@ -29,7 +29,7 @@
 
     <div class="board">
       <div class="stage-wrap">
-        <div id="stage" class="stage" data-exploded="false">
+        <div id="stage" class="stage" data-object="pen">
           <svg class="object-svg" data-object="pen" viewBox="0 0 620 470" role="img" aria-label="Exploded ballpoint pen">
             <g class="part" data-part="click" tabindex="0" role="button" aria-label="Click mechanism">
               <rect x="265" y="28" width="90" height="42" rx="12"></rect>
@@ -98,14 +98,20 @@
           </svg>
         </div>
         <div class="stage-controls">
-          <button id="explode" class="explode" type="button">Take it apart</button>
-          <span id="stage-status" class="stage-status">Pick a part or tap the diagram.</span>
+          <button id="explode" class="explode" type="button">Take out the first part</button>
+          <button id="restore" class="restore" type="button" hidden>Put it all back</button>
+          <span id="stage-status" class="stage-status">Nothing is out yet. Take out one part at a time.</span>
         </div>
       </div>
 
       <aside class="detail" aria-live="polite">
-        <p class="step">selected part</p>
-        <h2 id="part-name">Click mechanism</h2>
+        <div class="detail-head">
+          <div>
+            <p class="step">selected part</p>
+            <h2 id="part-name">Click mechanism</h2>
+          </div>
+          <button id="part-toggle" class="part-toggle" type="button" aria-pressed="false">Take out this part</button>
+        </div>
         <p id="part-what" class="detail-copy"></p>
         <div class="fact">
           <span>Why it works</span>

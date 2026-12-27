@@ -72,8 +72,8 @@
         {
           id: "pins",
           name: "Pin stacks",
-          what: "Pairs of key pins and driver pins of different lengths.",
-          why: "The key's cuts lift each pin stack to the same height. If one pin is too high or too low, the plug cannot turn.",
+          what: "A key pin and a driver pin sit in each chamber, with a small spring above them. Their lengths vary from stack to stack.",
+          why: "The key's cuts lift each stack by a different amount until the gap between its key pin and driver pin reaches the shear line, where the plug meets the lock body. When every gap lines up at that line, the plug can turn; if one stack sits too high or too low, it blocks the turn.",
         },
         {
           id: "springs",
@@ -128,7 +128,9 @@
 
   let objectId = "pen";
   let partId = "click";
-  let exploded = false;
+  const removedByObject = new Map(
+    Object.keys(OBJECTS).map((id) => [id, new Set()]),
+  );
 
   function object() {
     return OBJECTS[objectId];
@@ -138,18 +140,55 @@
     return object().parts.find((item) => item.id === partId) || object().parts[0];
   }
 
+  function removedSet() {
+    return removedByObject.get(objectId);
+  }
+
   function renderParts() {
     el("parts-title").textContent = object().label;
     el("parts").textContent = "";
     for (const item of object().parts) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "part-pill" + (item.id === partId ? " is-active" : "");
+      button.className = "part-pill" +
+        (item.id === partId ? " is-active" : "") +
+        (removedSet().has(item.id) ? " is-out" : "");
       button.dataset.part = item.id;
       button.textContent = item.name;
       button.addEventListener("click", () => selectPart(item.id));
       el("parts").appendChild(button);
     }
+  }
+
+  function stageSummary() {
+    const removed = removedSet();
+    const total = object().parts.length;
+    if (removed.size === 0) return "Nothing is out yet. Take out one part at a time.";
+    if (removed.size === total) return "All " + total + " parts are out. Pick one or put them all back.";
+    return removed.size + " of " + total + " parts are out. Take them out one at a time.";
+  }
+
+  function syncStage() {
+    const removed = removedSet();
+    const total = object().parts.length;
+    for (const svg of document.querySelectorAll(".object-svg")) {
+      const out = removedByObject.get(svg.dataset.object);
+      for (const node of svg.querySelectorAll("[data-part]")) {
+        node.classList.toggle("is-removed", out.has(node.dataset.part));
+      }
+    }
+    renderParts();
+    const current = part();
+    const isOut = removed.has(current.id);
+    el("part-toggle").textContent = isOut ? "Put this part back" : "Take out this part";
+    el("part-toggle").setAttribute("aria-pressed", String(isOut));
+    el("explode").disabled = removed.size === total;
+    el("explode").textContent = removed.size === 0
+      ? "Take out the first part"
+      : removed.size === total
+        ? "All parts are out"
+        : "Take out the next part";
+    el("restore").hidden = removed.size === 0;
   }
 
   function selectPart(id) {
@@ -168,6 +207,9 @@
     for (const node of document.querySelectorAll(".part-pill")) {
       node.classList.toggle("is-active", node.dataset.part === id);
     }
+    const isOut = removedSet().has(current.id);
+    el("part-toggle").textContent = isOut ? "Put this part back" : "Take out this part";
+    el("part-toggle").setAttribute("aria-pressed", String(isOut));
   }
 
   function selectObject(id) {
@@ -182,17 +224,50 @@
       svg.hidden = svg.dataset.object !== id;
     }
     el("stage").dataset.object = id;
-    renderParts();
+    syncStage();
     selectPart(partId);
+    el("stage-status").textContent = stageSummary();
   }
 
-  function toggleExplode() {
-    exploded = !exploded;
-    el("stage").dataset.exploded = String(exploded);
-    el("explode").textContent = exploded ? "Put it back" : "Take it apart";
-    el("stage-status").textContent = exploded
-      ? "The parts are separated. Choose one to see what it does."
-      : "Pick a part or tap the diagram.";
+  function takeOutNext() {
+    const next = object().parts.find((item) => !removedSet().has(item.id));
+    if (!next) return;
+    removedSet().add(next.id);
+    partId = next.id;
+    syncStage();
+    selectPart(partId);
+    const total = object().parts.length;
+    const left = total - removedSet().size;
+    el("stage-status").textContent = left === 0
+      ? next.name + " is out — every part is now removed."
+      : next.name + " is out (" + removedSet().size + " of " + total + "). " + left + " still inside.";
+  }
+
+  function togglePart() {
+    const current = part();
+    const removed = removedSet();
+    if (removed.has(current.id)) {
+      removed.delete(current.id);
+      syncStage();
+      selectPart(partId);
+      el("stage-status").textContent =
+        current.name + " is back in place (" + removed.size + " of " + object().parts.length + " parts out).";
+    } else {
+      removed.add(current.id);
+      syncStage();
+      selectPart(partId);
+      const total = object().parts.length;
+      el("stage-status").textContent = removed.size === total
+        ? current.name + " is out — every part is now removed."
+        : current.name + " is out (" + removed.size + " of " + total + " parts out).";
+    }
+  }
+
+  function restoreAll() {
+    removedSet().clear();
+    syncStage();
+    selectPart(partId);
+    el("stage-status").textContent = "Everything is back in place. Take the parts out one at a time.";
   }
 
   async function askRivet() {
@@ -260,7 +335,9 @@
       }
     });
   }
-  el("explode").addEventListener("click", toggleExplode);
+  el("explode").addEventListener("click", takeOutNext);
+  el("restore").addEventListener("click", restoreAll);
+  el("part-toggle").addEventListener("click", togglePart);
   el("ask").addEventListener("click", askRivet);
 
   selectObject("pen");
