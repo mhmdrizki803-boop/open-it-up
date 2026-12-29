@@ -221,7 +221,7 @@
       tab.setAttribute("aria-selected", String(active));
     }
     for (const svg of document.querySelectorAll(".object-svg")) {
-      svg.hidden = svg.dataset.object !== id;
+      svg.toggleAttribute("hidden", svg.dataset.object !== id);
     }
     el("stage").dataset.object = id;
     syncStage();
